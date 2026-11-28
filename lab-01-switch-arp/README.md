@@ -16,3 +16,19 @@ Topoloji bir switch ve iki bilgisayardan oluşuyor. PC0, switch'in FastEthernet0
 | PC3 | Fa0/2 | 192.168.1.20 | 255.255.255.0 |
 
 IP adresleri DHCP ile değil, elle (statik) verildi.
+
+
+## Adımlar ve gözlemler
+
+### ARP tablosu
+PC0'dan PC3'e ping atmadan önce PC0'ın komut satırında `arp -a` ile tablonun boş olduğunu kontrol ettim.
+
+Daha sonra PC0'dan PC3'e (`ping 192.168.1.20`) ping attım. PC0, PC3'ün MAC adresini bilmediği için paketi göndermeden önce ARP ile bu adresi öğrenmek zorunda kaldı. Ping'den sonra `arp -a` komutunu tekrar çalıştırdığımda tabloda PC3'ün IP adresi ile MAC adresinin eşleştiğini gördüm.
+
+| IP adresi | MAC adresi | Tür |
+|---|---|---|
+| 192.168.1.20 | 00D0.BC51.3166 | Dinamik |
+
+Bu kayıt dinamik, yani PC0 kendisi öğrendi, elle girilmedi.
+
+![ARP tablosu](arp-tablosu.png)
