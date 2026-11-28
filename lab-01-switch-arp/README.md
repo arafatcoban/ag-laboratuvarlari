@@ -44,3 +44,31 @@ Switch, bir çerçeve (frame) geldiğinde çerçevenin **kaynak MAC adresini** v
 | 1 | 00D0.BC51.3166 | Fa0/2 | Dinamik (PC3) |
 
 Kayıtlar dinamik, yani switch kendisi öğrendi. VLAN sütununda 1 yazıyor, çünkü portlara özel bir VLAN atamadım ve tüm portlar varsayılan VLAN 1'de. İlgili .pkt dosyasını indirip adımları yaptığınızda zaten farkediliyor. 
+
+
+### ARP isteği ve cevabı
+ARP'ın nasıl çalıştığını görmek için Packet Tracer'ı Simulation moduna aldım, filtrede yalnızca ARP ve ICMP'yi bıraktım ve PC0'dan PC3'e bir ping paketi gönderdim.
+
+**ARP isteği (broadcast):** PC0, PC3'ün MAC adresini bilmediği için "192.168.1.20 kim?" diye herkese soran bir ARP isteği oluşturdu. Ethernet çerçevesinde hedef MAC adresi `FFFF.FFFF.FFFF`, yani broadcast. Switch isteği Fa0/1 portundan aldı, hedef broadcast olduğu için çerçeveyi geldiği port hariç diğer portlara (bu topolojide Fa0/2) yaydı (flooding). İstek PC3'e ulaştı.
+
+| Alan | Değer |
+|---|---|
+| Kaynak MAC | 0001.638E.DDD9 (PC0) |
+| Hedef MAC | FFFF.FFFF.FFFF (broadcast) |
+| Kaynak IP | 192.168.1.10 |
+| Hedef IP | 192.168.1.20 |
+
+![ARP isteği](arp-istegi.png)
+
+**ARP cevabı (unicast):** PC3 hedef IP'nin kendisi olduğunu görüp cevap verdi. Cevap broadcast değil, doğrudan PC0'a gitti. Switch, PC0'ın MAC adresini istek sırasında Fa0/1 portunda öğrenmişti. Bu yüzden cevabı Fa0/2'den alıp yalnızca Fa0/1'e iletti.
+
+| Alan | Değer |
+|---|---|
+| Kaynak MAC | 00D0.BC51.3166 (PC3) |
+| Hedef MAC | 0001.638E.DDD9 (PC0) |
+| Kaynak IP | 192.168.1.20 |
+| Hedef IP | 192.168.1.10 |
+
+![ARP cevabı](arp-cevabi.png)
+
+**Fark:** İstek, hedefin yerini bilmediği için broadcast olarak herkese gitti. Cevap ise hedefin MAC adresi bilindiği için tek bir porta iletildi yani unicast olarak geldi. 
