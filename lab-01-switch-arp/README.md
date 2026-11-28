@@ -32,3 +32,15 @@ Daha sonra PC0'dan PC3'e (`ping 192.168.1.20`) ping attım. PC0, PC3'ün MAC adr
 Bu kayıt dinamik, yani PC0 kendisi öğrendi, elle girilmedi.
 
 ![ARP tablosu](arp-tablosu.png)
+
+### Switch MAC tablosu
+Ping'den önce switch'in CLI'ında `clear mac address-table dynamic` komutuyla otomatik öğrenilmiş MAC kayıtlarını sildim. Ardından PC0'dan PC3'e ping atıp `show mac address-table` komutunu çalıştırdım.
+
+Switch, bir çerçeve (frame) geldiğinde çerçevenin **kaynak MAC adresini** ve geldiği portu tabloya kaydediyor. Bu sayede ping trafiğinden sonra iki bilgisayarın da MAC adresini ve hangi portta olduklarını öğrendi:
+
+| VLAN | MAC adresi | Port | Tür |
+|---|---|---|---|
+| 1 | 0001.638E.DDD9 | Fa0/1 | Dinamik (PC0) |
+| 1 | 00D0.BC51.3166 | Fa0/2 | Dinamik (PC3) |
+
+Kayıtlar dinamik, yani switch kendisi öğrendi. VLAN sütununda 1 yazıyor, çünkü portlara özel bir VLAN atamadım ve tüm portlar varsayılan VLAN 1'de. İlgili .pkt dosyasını indirip adımları yaptığınızda zaten farkediliyor. 
