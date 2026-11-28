@@ -1,4 +1,4 @@
-# Lab 1: Switch, ARP ve ICMP
+# Lab 1: Switch MAC Tablosu ve ARP
 
 ## Amaç
 Bu laboratuvarda aynı ağdaki iki bilgisayarın birbirini nasıl bulduğunu ve haberleştiğini Cisco Packet Tracer'da inceledim. Hedefim, bir ping işleminde ARP işlemi ve switch'in MAC adres tablosu oluşturma sisteminin nasıl çalıştığını Simulation modunda paket paket görmekti.
